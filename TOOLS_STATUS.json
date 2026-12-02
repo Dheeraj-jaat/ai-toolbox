@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-08-30",
+  "tools_dir": "/Users/randominhuman/Desktop/power-unleashed/ai-tools/repos",
+  "tools": [
+    {
+      "name": "pocketbase",
+      "category": "backend",
+      "status": "verified",
+      "verification": "Built from source, started locally, passed /api/health, and stopped cleanly."
+    },
+    {
+      "name": "librechat",
+      "category": "ai",
+      "status": "verified",
+      "verification": "Started through Docker Compose, returned HTTP 200 at localhost:3080, stopped cleanly, and relaunched successfully."
+    },
+    {
+      "name": "langflow",
+      "category": "ai",
+      "status": "verified",
+      "verification": "Started with generated local administrator credentials, returned HTTP 200 at localhost:7860, stopped, and relaunched successfully."
+    },
+    {
+      "name": "uptime-kuma",
+      "category": "devops",
+      "status": "verified",
+      "verification": "Docker health check passed and the local service returned HTTP 302 at localhost:3001."
+    },
+    {
+      "name": "n8n",
+      "category": "utilities",
+      "status": "verified",
+      "verification": "Started with a persistent generated encryption key and returned HTTP 200 at localhost:5678."
+    },
+    {
+      "name": "minio",
+      "category": "backend",
+      "status": "verified",
+      "verification": "Started with persistent local credentials and passed its /minio/health/live endpoint on localhost:9000."
+    },
+    {
+      "name": "gitea",
+      "category": "utilities",
+      "status": "verified",
+      "verification": "Started with persistent local data and returned HTTP 200 at localhost:3002."
+    },
+    {
+      "name": "stirling-pdf",
+      "category": "utilities",
+      "status": "verified",
+      "verification": "Started in localhost-only no-login mode and returned HTTP 200 at localhost:8081."
+    },
+    {
+      "name": "anythingllm",
+      "category": "ai",
+      "status": "verified",
+      "verification": "Started with the required persistent storage configuration and returned HTTP 200 at localhost:3003."
+    },
+    {
+      "name": "authentik",
+      "category": "security",
+      "status": "verified",
+      "verification": "Official current Docker stack started localhost-only; PostgreSQL and server health checks passed and the web service returned HTTP 302 at localhost:9002."
+    },
+    {
+      "name": "searxng",
+      "category": "utilities",
+      "status": "verified",
+      "verification": "Official container started localhost-only and returned HTTP 200 at localhost:8888."
+    },
+    {
+      "name": "zaproxy",
+      "category": "security",
+      "status": "verified",
+      "verification": "Official stable Webswing container started localhost-only and returned HTTP 302 at localhost:8092/zap; no scan target was configured or run."
+    },
+    {
+      "name": "comfyui",
+      "category": "ai",
+      "status": "verified",
+      "verification": "Native Apple Silicon service returned system stats at localhost:8188 and reported the MPS device; SD 1.5 generation check completed."
+    },
+    {
+      "name": "kokoro",
+      "category": "ai",
+      "status": "verified",
+      "verification": "Native Apple Silicon service returned its voice catalog at localhost:8880 and produced a valid 24 kHz PCM WAV test file."
+    },
+    {
+      "name": "spiderfoot",
+      "category": "security",
+      "status": "verified",
+      "verification": "Official MIT-licensed source installed in an isolated Python 3.12 environment and returned HTTP 200 at localhost:5001; no scan was configured or run."
+    }
+  ]
+}

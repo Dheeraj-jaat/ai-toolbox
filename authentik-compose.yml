@@ -1,0 +1,58 @@
+services:
+  postgresql:
+    image: postgres:16-alpine
+    env_file: ../ai-tools/repos/authentik/.toolbox.env
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASS}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - authentik-postgresql:/var/lib/postgresql/data
+
+  server:
+    image: ghcr.io/goauthentik/server:2026.8.0
+    command: server
+    env_file: ../ai-tools/repos/authentik/.toolbox.env
+    environment:
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__NAME: ${PG_DB}
+      AUTHENTIK_POSTGRESQL__USER: ${PG_USER}
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS}
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY}
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:${COMPOSE_PORT_HTTP}:9000
+    shm_size: 512mb
+    volumes:
+      - authentik-data:/data
+      - authentik-templates:/templates
+
+  worker:
+    image: ghcr.io/goauthentik/server:2026.8.0
+    command: worker
+    env_file: ../ai-tools/repos/authentik/.toolbox.env
+    environment:
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__NAME: ${PG_DB}
+      AUTHENTIK_POSTGRESQL__USER: ${PG_USER}
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS}
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY}
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    shm_size: 512mb
+    volumes:
+      - authentik-data:/data
+      - authentik-templates:/templates
+
+volumes:
+  authentik-postgresql:
+  authentik-data:
+  authentik-templates:
